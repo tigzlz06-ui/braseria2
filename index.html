@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+
+<html class="dark scroll-smooth" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>La Brasería | La Auténtica Parrilla Argentina</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Montserrat:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#1d1c17",
+                        "primary": "#e6c364",
+                        "on-primary-fixed-variant": "#584400",
+                        "surface-variant": "#36352f",
+                        "error-container": "#93000a",
+                        "surface-container-lowest": "#0f0e0a",
+                        "inverse-primary": "#755b00",
+                        "on-primary-fixed": "#241a00",
+                        "background": "#14130f",
+                        "inverse-surface": "#e7e2da",
+                        "on-secondary-fixed": "#360f00",
+                        "on-surface": "#e7e2da",
+                        "primary-fixed": "#ffe08f",
+                        "tertiary": "#d8c3b5",
+                        "on-primary-container": "#503d00",
+                        "on-secondary": "#581e00",
+                        "on-surface-variant": "#d0c5b2",
+                        "surface-container": "#21201b",
+                        "surface-container-high": "#2b2a25",
+                        "primary-container": "#c9a84c",
+                        "secondary-container": "#ef671f",
+                        "surface-container-highest": "#36352f",
+                        "outline-variant": "#4d4637",
+                        "tertiary-fixed": "#f4ded0",
+                        "on-tertiary": "#3b2e24",
+                        "surface": "#14130f",
+                        "on-secondary-container": "#4d1900",
+                        "on-primary": "#3d2e00",
+                        "on-background": "#e7e2da",
+                        "tertiary-container": "#bba89b",
+                        "secondary": "#ffb596",
+                        "on-tertiary-fixed-variant": "#52443a",
+                        "on-secondary-fixed-variant": "#7d2d00",
+                        "surface-dim": "#14130f",
+                        "surface-tint": "#e6c364",
+                        "outline": "#99907e",
+                        "on-tertiary-container": "#4b3d33",
+                        "primary-fixed-dim": "#e6c364",
+                        "secondary-fixed-dim": "#ffb596",
+                        "error": "#ffb4ab",
+                        "tertiary-fixed-dim": "#d7c3b5",
+                        "on-tertiary-fixed": "#241911",
+                        "inverse-on-surface": "#32302b",
+                        "on-error-container": "#ffdad6",
+                        "surface-bright": "#3b3934",
+                        "on-error": "#690005",
+                        "secondary-fixed": "#ffdbcd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "container-max": "1200px",
+                        "section-padding-desktop": "120px",
+                        "section-padding-mobile": "64px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Playfair Display"],
+                        "body-lg": ["Montserrat"],
+                        "headline-md": ["Playfair Display"],
+                        "label-caps": ["Montserrat"],
+                        "display-lg": ["Playfair Display"],
+                        "body-md": ["Montserrat"],
+                        "price-display": ["Playfair Display"],
+                        "display-lg-mobile": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700" }],
+                        "display-lg": ["64px", { "lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "price-display": ["20px", { "lineHeight": "24px", "fontWeight": "700" }],
+                        "display-lg-mobile": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.01em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .inner-glow {
+            box-shadow: inset 0 0 0 1px rgba(201, 168, 76, 0.15);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #14130f; }
+        ::-webkit-scrollbar-thumb { background: #4d4637; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #c9a84c; }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased selection:bg-primary-container selection:text-on-primary-container" data-mode="connect">
+<!-- Navbar -->
+<nav class="fixed top-0 w-full z-50 transition-all duration-300 backdrop-blur-md dark:bg-transparent bg-transparent" id="navbar">
+<div class="flex justify-between items-center px-margin-mobile md:px-gutter py-4 w-full max-w-container-max mx-auto">
+<a class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary tracking-tight" href="#top">La Brasería</a>
+<div class="hidden md:flex gap-8 items-center">
+<a class="font-label-caps text-label-caps text-on-surface hover:text-primary transition-colors hover:text-secondary duration-300" href="#menu">Menú</a>
+<a class="font-label-caps text-label-caps text-on-surface hover:text-primary transition-colors hover:text-secondary duration-300" href="#the-hearth">El Fogón</a>
+<a class="font-label-caps text-label-caps text-on-surface hover:text-primary transition-colors hover:text-secondary duration-300" href="#cellar">Cava</a>
+<a class="font-label-caps text-label-caps text-on-surface hover:text-primary transition-colors hover:text-secondary duration-300" href="#reservations">Reservas</a>
+<a class="font-label-caps text-label-caps text-on-surface hover:text-primary transition-colors hover:text-secondary duration-300" href="#contact">Contacto</a>
+</div>
+<a class="hidden md:inline-block px-6 py-3 bg-primary-container text-on-primary-fixed font-label-caps text-label-caps uppercase tracking-wider hover:bg-primary-fixed transition-colors duration-300 scale-95 active:scale-90 transition-transform" href="#reservations">Reservar Mesa</a>
+<!-- Mobile Menu Button -->
+<button class="md:hidden text-primary p-2" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">menu</span>
+</button>
+</div>
+<!-- Mobile Menu -->
+<div class="hidden md:hidden bg-surface-container py-4 px-margin-mobile flex flex-col gap-4 border-b border-outline-variant/20" id="mobile-menu">
+<a class="font-label-caps text-label-caps text-on-surface" href="#menu">Menú</a>
+<a class="font-label-caps text-label-caps text-on-surface" href="#the-hearth">El Fogón</a>
+<a class="font-label-caps text-label-caps text-on-surface" href="#cellar">Cava</a>
+<a class="font-label-caps text-label-caps text-on-surface" href="#reservations">Reservas</a>
+<a class="font-label-caps text-label-caps text-on-surface" href="#contact">Contacto</a>
+</div>
+</nav>
+<!-- 1. Hero Section -->
+<header class="relative min-h-screen flex items-center justify-center pt-20 parallax" data-alt="A luxurious Argentine steakhouse environment, dim and moody lighting." id="top" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCH5wUecKjYfRrg0NjYiQUyt8jNMmkG0GrutIXF5QqiVoefhCsiTK_LbJT5Lxt8Fr-fX9s6lJUauht3x2EO_Gjf9G2PQs8ssaQLOXUlhFm8zWZxt6poAQYLvdLE4wcBckJ-zDdqjK11z7_8dW40-H701kGpHypeeF4mWagNX3aiW9LduH5Ru_KcEQsqKKdEo5cPqGTqwfGzydr5Vl6l51bo9a25q1XKsQL1-wRkDqldmtCu34W2WpfnR0xHly0JoQMC8_W9THLbjN8');">
+<!-- Overlay -->
+<div class="absolute inset-0 bg-gradient-to-b from-background/60 via-background/80 to-background z-0"></div>
+<div class="relative z-10 text-center px-margin-mobile md:px-gutter max-w-4xl mx-auto flex flex-col items-center gap-6 reveal">
+<span class="inline-block border border-primary/30 px-4 py-1 font-label-caps text-label-caps text-primary tracking-widest uppercase mb-4">Desde 1998</span>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-2">La Auténtica Parrilla Argentina</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-8">Sabores que se quedan en la memoria.</p>
+<div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+<a class="px-8 py-4 bg-primary-container text-[#1A1008] font-label-caps text-label-caps uppercase tracking-wider hover:bg-primary-fixed transition-colors duration-300 text-center" href="#reservations">
+                    Reservar una Mesa
+                </a>
+<a class="px-8 py-4 border border-primary text-primary font-label-caps text-label-caps uppercase tracking-wider hover:bg-primary/10 transition-colors duration-300 text-center" href="#menu">
+                    Ver el Menú
+                </a>
+</div>
+</div>
+</header>
+<!-- 2. Trust Indicators -->
+<section class="py-12 bg-surface-container border-y border-outline-variant/20">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-gutter">
+<div class="grid grid-cols-2 gap-8 reveal md:grid-cols-3">
+<div class="flex flex-col items-center text-center gap-3">
+<span class="material-symbols-outlined text-primary text-4xl" style="font-variation-settings: 'FILL' 0;">set_meal</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Carnes Premium</span>
+</div>
+<div class="flex flex-col items-center text-center gap-3">
+<span class="material-symbols-outlined text-primary text-4xl" style="font-variation-settings: 'FILL' 0;">wine_bar</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Carta de Vinos</span>
+</div>
+<div class="flex flex-col items-center text-center gap-3">
+<span class="material-symbols-outlined text-primary text-4xl" style="font-variation-settings: 'FILL' 0;">location_on</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Palermo, Buenos Aires</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. About Us -->
+<section class="py-section-padding-mobile md:py-section-padding-desktop bg-surface relative overflow-hidden" id="the-hearth">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-gutter grid md:grid-cols-2 gap-16 items-center">
+<div class="reveal">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-6">El Fuego y La Tradición</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">
+                    Nacida de una tradición familiar arraigada en el corazón de Buenos Aires, La Brasería eleva el ritual del asado argentino a una experiencia de lujo accesible. Cada corte es seleccionado rigurosamente y expuesto a la alquimia de nuestras brasas de quebracho.
+                </p>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8">
+                    Creemos en la honestidad de los ingredientes, el respeto por el tiempo y la hospitalidad cálida que caracteriza a nuestra tierra.
+                </p>
+<a class="inline-flex items-center gap-2 text-primary font-label-caps text-label-caps hover:text-primary-fixed transition-colors" href="#reservations">
+                    Nuestra Historia <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<div class="relative reveal delay-200 h-[500px]">
+<div class="absolute inset-0 bg-surface-container inner-glow">
+<img alt="Chef working at the grill" class="w-full h-full object-cover opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6y-MkFWFENkR7s6dPQNcT0UvISG9gWEVVLtQcdDQ8bXn-CpQqsY0dodMTN9BkxDfijiJqFyLOVhb0URvidUtWAhnYyyVHVqXiH8RfEdgIu_quegCIiknPv58PAXzLom5v7NxpgGwYpErkFuSmjup7USFNZ9IXqeqGKjX4-sbDpCZAagOcqIOKijshH3RnblIrXcgLcczhhh7xwDV7asfX8WdH628aPZ6tceIYOS3nXxHCaTn9nFdELUpkHR1s4jJiBowXtk-DdWs"/>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. Featured Dishes -->
+<section class="py-section-padding-mobile md:py-section-padding-desktop bg-surface-container-low" id="menu">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-gutter">
+<div class="text-center mb-16 reveal">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-4">Nuestros Clásicos</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mx-auto">Selección de cortes premium y preparaciones artesanales.</p>
+</div>
+<div class="grid md:grid-cols-3 gap-8 reveal">
+<!-- Dish 1 -->
+<div class="bg-surface group hover:-translate-y-2 transition-transform duration-300 inner-glow">
+<div class="h-64 overflow-hidden relative">
+<img alt="Bife de Chorizo" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9LZ8a47sTeMxNowHFKyXS5YuEQzOBxyqgWEX5hBmceZkQYyPBqYFq6mjyuACXk-jMsAN4bZyj4r8nFmFvn57Ar_GIPDUQ3tKgghZV93W6Uf9sSddE3qLZ-AU7lXe94vVYTXkTc45qSBr0imKbVX9NXzYw1qOY5BJ_2txG5SIX1j3nWTX6LU_0wubPGSF2Q_5SF64JgQKEacbmBQCw06Cfb2P9ynED29HutuhZ8GouQhYiDI7VUNVI5B_2CkUfyW2nLb9aZqL_Xmw"/>
+<div class="absolute top-4 right-4 bg-surface/80 backdrop-blur-sm px-3 py-1 border border-primary/30">
+<span class="font-label-caps text-label-caps text-primary">Signature</span>
+</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-baseline mb-2">
+<h3 class="font-headline-md text-headline-md text-on-surface">Bife de Chorizo</h3>
+<span class="font-price-display text-price-display text-primary">$24.500</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">450g de puro sabor, maduración de 21 días.</p>
+</div>
+</div>
+<!-- Dish 2 -->
+<div class="bg-surface group hover:-translate-y-2 transition-transform duration-300 inner-glow">
+<div class="h-64 overflow-hidden relative">
+<img alt="Entraña" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQ2fn-WOuwOm8dP_doP0u6zxzxaC3e_Z-gimE8IabJIv1oA_dCwr8dLDE_Mcyd3Qo5nOVRzPizR_AI9YVr0610GDHvaiGe5Yi2Xhx7OcB1X94Y5CwrFJNGKSTRyLzK80Bnhnq-76cn3qeaTgC-KOaobIG74_gnL4Z9I3C5D88JW3RK9jFDe-_lxWB-8voiANhdNjxVmtdOClcpcAi0smQPDunr-Df5N6znn6eMhugn7jvJ7TZ-qrtOmx8ouV7Noo_FBlWq7dQ6X0Q"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-baseline mb-2">
+<h3 class="font-headline-md text-headline-md text-on-surface">Entraña</h3>
+<span class="font-price-display text-price-display text-primary">$22.800</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Jugosa y tierna, asada a fuego vivo.</p>
+</div>
+</div>
+<!-- Dish 3 -->
+<div class="bg-surface group hover:-translate-y-2 transition-transform duration-300 inner-glow">
+<div class="h-64 overflow-hidden relative">
+<img alt="Provoleta" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAt5BjYTN536O0Bb08bLNRyZl_AdxMFIHU7QA7YnRmHMZqrkp7RGm5Hx1mNOrrfLOwcHFiWUdIfPYZUUm65-aUQr-GR_dzd1_pJUUsDswqSQpz6BJXqPK84dolnCW8gAG7M4uDbmWDCWBLMzRZPltni5vZRmtigplLVTfDiTFtanXPuuq1IPQ-sZi6UG7D4cs5ZXmXXspHEGUyCghfS6yQYGKrEr4pqWQKxrOfqP3Dr7wstbfB_vK_-E7jNMpUdELn6XkgVEKgH_TQ"/>
+<div class="absolute top-4 right-4 bg-surface/80 backdrop-blur-sm px-3 py-1 border border-primary/30">
+<span class="font-label-caps text-label-caps text-primary">Entrada</span>
+</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-baseline mb-2">
+<h3 class="font-headline-md text-headline-md text-on-surface">Provoleta</h3>
+<span class="font-price-display text-price-display text-primary">$9.500</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Con hierbas frescas y aceite de oliva extra virgen.</p>
+</div>
+</div>
+</div>
+<div class="text-center mt-12 reveal">
+<a class="inline-block border border-primary text-primary px-8 py-3 font-label-caps text-label-caps uppercase hover:bg-primary/10 transition-colors" href="#menu">Ver Menú Completo</a>
+</div>
+</div>
+</section>
+<!-- 5. Gallery (Bento Grid) -->
+<section class="py-section-padding-mobile md:py-section-padding-desktop bg-surface" id="cellar">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-gutter reveal">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 auto-rows-[200px]">
+<div class="col-span-2 row-span-2 relative group overflow-hidden inner-glow">
+<img alt="Ribs on grill" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7WnnQow0AyIYpHhNJKSrswK_Vp0xd_QzAJmh4qDIXl2P0tbrsdxxi9_m2odiZyHaVkecTIbq9uGt7FuLNpch4GBJtm-o_d2mFQaAlEwES48gk4iEFiIiv2q02dCcEjaOwr4G1WUmE7Hoq75cuUY9cqm3RYanpKVjbDVCBOAyS_Yn_o1PH6GAAv2KRQ6gSjRa0mStD6C0tN96bYlk2J8n3JVRpiAt5en91GW4oMJlAkOiXOZ9-b4mr82O7qZ7nOByRrDuQ0wfMnTM"/>
+</div>
+<div class="relative group overflow-hidden inner-glow">
+<img alt="Wine pouring" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6kqPU4Tuqrp_oy3JuVhURAx39QocZYkv_WBr_hjbKrp-1QIEPIlqVSAgnoeMC_HJ2Neka8F4UnIgJXcVW8-SlJMASD8jOHQnfnVZonrcR5_vi825OEsY-W-UWxrLXglt-U5eK4pfCyZ7MXQ31D4pZ6HFDxmR_JcevOB3FgfUEsT1vkxrHWWJ8bPGK1H5Jg0pDu2aEANelXN4TajktsbaYRcgR-SGAsz21bwAD_0s5cgjKThlxjbvDUvNG84nz2P7gtio4KcyVpWc"/>
+</div>
+<div class="relative group overflow-hidden inner-glow">
+<img alt="Restaurant interior" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgqI4F3Dy3c0uZRZvb4_IiyxgS_FrthHbMs71bowfPgC26teQ0n1kV56PVHN30P0yY1C22AIEEZl-v8wdh-2GHBS1GzaBhOoiBsNzDexLnnTSU7jmFuvdrx87l9Gu8frfPNrSaDpWEaiVTLbVWtht56VPNw60GfWBJg9you_sNZLlSuavvMBeWhGTail3B4D3KCQY5uAMEAZHNeYMzGg8xXDKWBk-eXQU5cI9HKOwlNPV4xVPgCJ0T9yJs3FKeW36olRo9-igQK-Y"/>
+</div>
+<div class="col-span-2 relative group overflow-hidden inner-glow">
+<img alt="Steak slicing" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDAD4SEEyL5w49cq100jvHSXTXAKRgl-FSqxN1F4ZRokEpTWunIX1QCPwWckncPFTGDWxeVbS6ks68VWspntY3rd5Mfhys7wrgJ1rJyb_S5E4O7zctPbjw0B4duul0OTMrTwfS8CdHqQVNvTt8Sf6KucITTUBB43TFS84kzCT-zLiNeHoVJSpEJ8nIEIGgOkYQXpx3HvPadFIiCrtjTmTQmDmsdA3iCvQOrIvbkJ6hY1pguMQLub5xLzISkESMLAhzpeIaEn6tsc4"/>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. Testimonials -->
+<section class="py-section-padding-mobile md:py-section-padding-desktop bg-surface-container-high border-y border-outline-variant/10">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-gutter">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary text-center mb-16 reveal">Voces de Nuestros Invitados</h2>
+<div class="grid md:grid-cols-3 gap-8 reveal">
+<div class="p-8 bg-surface inner-glow">
+<div class="flex text-primary mb-4">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">"Simplemente el mejor bife de chorizo que he probado en Buenos Aires. El ambiente es íntimo y elegante."</p>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center border border-primary/20">
+<span class="font-label-caps text-primary">MR</span>
+</div>
+<div>
+<p class="font-body-md text-on-surface font-semibold">Martín R.</p>
+<p class="font-label-caps text-on-surface-variant text-xs">Recoleta</p>
+</div>
+</div>
+</div>
+<div class="p-8 bg-surface inner-glow">
+<div class="flex text-primary mb-4">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">"Atención impecable. La carta de vinos complementa a la perfección cada corte. Una experiencia de lujo."</p>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center border border-primary/20">
+<span class="font-label-caps text-primary">SL</span>
+</div>
+<div>
+<p class="font-body-md text-on-surface font-semibold">Sofía L.</p>
+<p class="font-label-caps text-on-surface-variant text-xs">San Telmo</p>
+</div>
+</div>
+</div>
+<div class="p-8 bg-surface inner-glow">
+<div class="flex text-primary mb-4">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">"La provoleta es una locura. Recomiendo reservar con anticipación porque siempre está lleno por una buena razón."</p>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center border border-primary/20">
+<span class="font-label-caps text-primary">JP</span>
+</div>
+<div>
+<p class="font-body-md text-on-surface font-semibold">Juan P.</p>
+<p class="font-label-caps text-on-surface-variant text-xs">Belgrano</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 7. Reservation Form -->
+<section class="py-section-padding-mobile md:py-section-padding-desktop bg-background relative" id="reservations">
+<div class="max-w-4xl mx-auto px-margin-mobile md:px-gutter reveal">
+<div class="bg-surface-container-low p-8 md:p-12 inner-glow relative overflow-hidden">
+<div class="hidden absolute inset-0 bg-surface-container-low z-20 flex flex-col items-center justify-center text-center p-8" id="reservation-success">
+<span class="material-symbols-outlined text-primary text-6xl mb-4" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<h3 class="font-headline-lg text-primary mb-2">¡Reserva recibida!</h3>
+<p class="font-body-lg text-on-surface-variant">Te confirmamos por WhatsApp a la brevedad.</p>
+<button class="mt-8 text-primary font-label-caps text-label-caps underline uppercase" onclick="document.getElementById('reservation-success').classList.add('hidden')">Volver</button>
+</div>
+<div class="text-center mb-10">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-2">Asegura tu Lugar</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Únete a nosotros para una velada inolvidable.</p>
+</div>
+<form action="https://formspree.io/f/demo" class="space-y-8" id="reservation-form" method="POST">
+<div class="grid md:grid-cols-2 gap-8">
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-2">Nombre Completo</label>
+<input class="w-full bg-transparent border-0 border-b border-outline-variant focus:border-primary focus:ring-0 px-0 py-2 text-on-surface placeholder:text-on-surface-variant/50 transition-colors" name="name" placeholder="Ej. Juan Pérez" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-2">Teléfono</label>
+<input class="w-full bg-transparent border-0 border-b border-outline-variant focus:border-primary focus:ring-0 px-0 py-2 text-on-surface placeholder:text-on-surface-variant/50 transition-colors" name="phone" placeholder="+54 11 ..." required="" type="tel"/>
+</div>
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-2">Fecha</label>
+<input class="w-full bg-transparent border-0 border-b border-outline-variant focus:border-primary focus:ring-0 px-0 py-2 text-on-surface transition-colors" name="date" required="" style="color-scheme: dark;" type="date"/>
+</div>
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-2">Hora</label>
+<select class="w-full bg-transparent border-0 border-b border-outline-variant focus:border-primary focus:ring-0 px-0 py-2 text-on-surface transition-colors" name="time">
+<option class="bg-surface">20:00</option>
+<option class="bg-surface">20:30</option>
+<option class="bg-surface">21:00</option>
+<option class="bg-surface">21:30</option>
+<option class="bg-surface">22:00</option>
+</select>
+</div>
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-2">Personas</label>
+<select class="w-full bg-transparent border-0 border-b border-outline-variant focus:border-primary focus:ring-0 px-0 py-2 text-on-surface transition-colors" name="guests">
+<option class="bg-surface">2 Personas</option>
+<option class="bg-surface">3 Personas</option>
+<option class="bg-surface">4 Personas</option>
+<option class="bg-surface">5+ Personas</option>
+</select>
+</div>
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-2">Ocasión (Opcional)</label>
+<input class="w-full bg-transparent border-0 border-b border-outline-variant focus:border-primary focus:ring-0 px-0 py-2 text-on-surface placeholder:text-on-surface-variant/50 transition-colors" name="occasion" placeholder="Aniversario, Negocios..." type="text"/>
+</div>
+</div>
+<div class="pt-6 text-center">
+<button class="w-full md:w-auto px-12 py-4 bg-primary-container text-[#1A1008] font-label-caps text-label-caps uppercase tracking-wider hover:bg-primary-fixed transition-colors duration-300" id="form-submit" type="submit">
+                            Confirmar Reserva
+                        </button>
+<p class="font-body-md text-xs text-on-surface-variant mt-4 flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-sm">mark_chat_read</span> Te confirmamos por WhatsApp
+                        </p>
+</div>
+</form>
+</div>
+</div>
+</section>
+<!-- Floating WhatsApp Button -->
+<a class="fixed bottom-6 right-6 w-14 h-14 bg-[#25D366] rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform z-50" href="https://wa.me/5491155667788?text=Hola!%20Quiero%20hacer%20una%20reserva%20en%20La%20Braser%C3%ADa" rel="noopener noreferrer" target="_blank">
+<svg class="w-8 h-8 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.245 3.483 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.89-4.443 9.893-9.892.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.738-.974zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.347-.272.297-1.04 1.016-1.04 2.479 0 1.463 1.065 2.876 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"></path></svg>
+</a>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest dark:bg-surface-container-lowest w-full py-section-padding-mobile md:py-section-padding-desktop border-t border-outline-variant/20" id="contact">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-mobile md:px-gutter max-w-container-max mx-auto gap-8">
+<div class="text-center md:text-left">
+<div class="font-headline-md text-headline-md text-primary mb-2">La Brasería</div>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">© 2024 La Brasería Argentine Grill. Todos los derechos reservados.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors opacity-80 hover:opacity-100 transition-opacity" href="#menu">Menú</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors opacity-80 hover:opacity-100 transition-opacity" href="#reservations">Reservas</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors opacity-80 hover:opacity-100 transition-opacity" href="https://wa.me/5491155667788?text=Hola!%20Quiero%20hacer%20una%20reserva%20en%20La%20Braser%C3%ADa" rel="noopener noreferrer" target="_blank">WhatsApp</a>
+</div>
+<div class="flex gap-4">
+<a class="text-primary hover:text-primary-fixed transition-colors" href="https://facebook.com/labraseria" rel="noopener noreferrer" target="_blank">
+<svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"></path></svg>
+</a>
+<a class="text-primary hover:text-primary-fixed transition-colors" href="https://instagram.com/labraseria" rel="noopener noreferrer" target="_blank">
+<svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
+</a>
+</div>
+</div>
+</footer>
+<script>
+        // Scroll Reveal Logic
+        document.addEventListener("DOMContentLoaded", function() {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal').forEach((el) => {
+                el.classList.remove('active');
+                observer.observe(el);
+            });
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.remove('bg-transparent', 'dark:bg-transparent');
+                navbar.classList.add('bg-surface/90', 'dark:bg-surface/90', 'shadow-md');
+            } else {
+                navbar.classList.add('bg-transparent', 'dark:bg-transparent');
+                navbar.classList.remove('bg-surface/90', 'dark:bg-surface/90', 'shadow-md');
+            }
+        });
+
+        // Formspree Handling
+        const reservationForm = document.getElementById('reservation-form');
+        const successMessage = document.getElementById('reservation-success');
+
+        if (reservationForm) {
+            reservationForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const formData = new FormData(reservationForm);
+                
+                try {
+                    const response = await fetch(reservationForm.action, {
+                        method: 'POST',
+                        body: formData,
+                        headers: {
+                            'Accept': 'application/json'
+                        }
+                    });
+                    
+                    if (response.ok) {
+                        successMessage.classList.remove('hidden');
+                        reservationForm.reset();
+                    } else {
+                        alert('Hubo un error al procesar tu reserva. Por favor intenta de nuevo.');
+                    }
+                } catch (error) {
+                    alert('Hubo un error al procesar tu reserva. Por favor intenta de nuevo.');
+                }
+            });
+        }
+    </script>
+</body></html>
